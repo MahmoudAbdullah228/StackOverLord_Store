@@ -10,8 +10,8 @@ import { SelectCategoryOptions } from "../../Data";
 import type { ISelectBoxOption } from "../../Interfaces";
 
 interface IProps {
-  onSelectionChange: (option: ISelectBoxOption) => void;
-  selectedCategory: ISelectBoxOption;
+  onSelectionChange: (option: ISelectBoxOption | null) => void;
+  selectedCategory: ISelectBoxOption | null;
   label?: string;
   placeholder?: string;
 }

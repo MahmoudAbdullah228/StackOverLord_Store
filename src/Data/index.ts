@@ -1,19 +1,19 @@
 import { v4 as uuid } from "uuid";
 import type { IProduct, IFormInput, ISelectBoxOption } from "../Interfaces";
+import { type WorkLink, type SocialLink, type TFilter } from "../Types";
 import {
   IconBrandFacebook,
   IconBrandInstagram,
   IconBrandLinkedin,
   IconBrandX,
 } from "@tabler/icons-react";
-import type { ComponentType } from "react";
 
 export const ProductsList: IProduct[] = [
   // Electronics
   {
     id: uuid(),
     title: "Smart Electronics Bundle",
-    image: "../../public/Images/electronics.jpg",
+    image: new URL("../assets/Images/electronics.jpg", import.meta.url).href,
     description:
       "Complete electronics bundle featuring the latest smart devices, gadgets, and tech accessories for modern living.",
     colors: [],
@@ -21,7 +21,8 @@ export const ProductsList: IProduct[] = [
     category: {
       id: uuid(),
       name: "Electronics",
-      imageURL: "../../public/Images/electronics.jpg",
+      imageURL: new URL("../assets/Images/electronics.jpg", import.meta.url)
+        .href,
     },
     createdAt: new Date().toISOString(),
   },
@@ -29,7 +30,8 @@ export const ProductsList: IProduct[] = [
   {
     id: uuid(),
     title: "Light Pink T-Shirt",
-    image: "../../public/Images/t-shirt-light-pink.jpg",
+    image: new URL("../assets/Images/t-shirt-light-pink.jpg", import.meta.url)
+      .href,
     description:
       "The Light Pink T-Shirt is made from high-quality cotton and is designed for both comfort and style.",
     colors: ["#645cbb", "#1f8a70", "#820000", "#ff0032"],
@@ -37,7 +39,10 @@ export const ProductsList: IProduct[] = [
     category: {
       id: uuid(),
       name: "Clothing",
-      imageURL: "../../public/Images/t-shirt-light-pink.jpg",
+      imageURL: new URL(
+        "../assets/Images/t-shirt-light-pink.jpg",
+        import.meta.url
+      ).href,
     },
     createdAt: new Date().toISOString(),
   },
@@ -45,7 +50,7 @@ export const ProductsList: IProduct[] = [
   {
     id: uuid(),
     title: "Nike Athletic Shoes",
-    image: "../../public/Images/Nike Shoes 7.PNG",
+    image: new URL("../assets/Images/Nike Shoes 7.png", import.meta.url).href,
     description:
       "The Nike Shoes are designed for comfort and style, making them perfect for both athletic and casual wear.",
     colors: ["#3c2a21", "#6c4ab6", "#cb1c8d", "#000000"],
@@ -53,7 +58,8 @@ export const ProductsList: IProduct[] = [
     category: {
       id: uuid(),
       name: "Shoes",
-      imageURL: "../../public/Images/Nike Shoes 7.PNG",
+      imageURL: new URL("../assets/Images/Nike Shoes 7.png", import.meta.url)
+        .href,
     },
     createdAt: new Date().toISOString(),
   },
@@ -61,7 +67,7 @@ export const ProductsList: IProduct[] = [
   {
     id: uuid(),
     title: "Logitech Gaming Setup",
-    image: "../../public/Images/logitech_g.jpg",
+    image: new URL("../assets/Images/logitech_g.jpg", import.meta.url).href,
     description:
       "The Logitech G is a series of gaming peripherals and accessories designed for gamers, including mice, keyboards, headsets, and more.",
     colors: ["#13005a", "#a31acb", "#ff6e31", "#000000"],
@@ -69,7 +75,8 @@ export const ProductsList: IProduct[] = [
     category: {
       id: uuid(),
       name: "Gaming",
-      imageURL: "../../public/Images/logitech_g.jpg",
+      imageURL: new URL("../assets/Images/logitech_g.jpg", import.meta.url)
+        .href,
     },
     createdAt: new Date().toISOString(),
   },
@@ -77,7 +84,7 @@ export const ProductsList: IProduct[] = [
   {
     id: uuid(),
     title: "Educational Book Collection",
-    image: "../../public/Images/books.jpg",
+    image: new URL("../assets/Images/books.jpg", import.meta.url).href,
     description:
       "A comprehensive collection of educational and inspirational books covering various topics from technology to personal development.",
     colors: [],
@@ -85,7 +92,7 @@ export const ProductsList: IProduct[] = [
     category: {
       id: uuid(),
       name: "Books",
-      imageURL: "../../public/Images/books.jpg",
+      imageURL: new URL("../assets/Images/books.jpg", import.meta.url).href,
     },
     createdAt: new Date().toISOString(),
   },
@@ -93,7 +100,7 @@ export const ProductsList: IProduct[] = [
   {
     id: uuid(),
     title: "Modern Home Essentials",
-    image: "../../public/Images/home.jpg",
+    image: new URL("../assets/Images/home.jpg", import.meta.url).href,
     description:
       "Essential home and kitchen items designed to make your living space more comfortable and functional.",
     colors: ["#84d2c5", "#a855f7", "#ff6e31", "#1f8a70"],
@@ -101,7 +108,7 @@ export const ProductsList: IProduct[] = [
     category: {
       id: uuid(),
       name: "Home",
-      imageURL: "../../public/Images/home.jpg",
+      imageURL: new URL("../assets/Images/home.jpg", import.meta.url).href,
     },
     createdAt: new Date().toISOString(),
   },
@@ -109,7 +116,7 @@ export const ProductsList: IProduct[] = [
   {
     id: uuid(),
     title: "Fun Toy Collection",
-    image: "../../public/Images/toys.jpg",
+    image: new URL("../assets/Images/toys.jpg", import.meta.url).href,
     description:
       "A delightful collection of toys and games that provide entertainment and educational value for children of all ages.",
     colors: ["#ff6e31", "#a31acb", "#84d2c5", "#ff0032"],
@@ -117,7 +124,7 @@ export const ProductsList: IProduct[] = [
     category: {
       id: uuid(),
       name: "Toys",
-      imageURL: "../../public/Images/toys.jpg",
+      imageURL: new URL("../assets/Images/toys.jpg", import.meta.url).href,
     },
     createdAt: new Date().toISOString(),
   },
@@ -125,7 +132,7 @@ export const ProductsList: IProduct[] = [
   {
     id: uuid(),
     title: "Sports & Outdoor Gear",
-    image: "../../public/Images/sports.jpg",
+    image: new URL("../assets/Images/sports.jpg", import.meta.url).href,
     description:
       "High-quality sports and outdoor equipment designed for athletes and outdoor enthusiasts of all levels.",
     colors: ["#2563eb", "#1f8a70", "#ff6e31", "#000000"],
@@ -133,7 +140,7 @@ export const ProductsList: IProduct[] = [
     category: {
       id: uuid(),
       name: "Sports",
-      imageURL: "../../public/Images/sports.jpg",
+      imageURL: new URL("../assets/Images/sports.jpg", import.meta.url).href,
     },
     createdAt: new Date().toISOString(),
   },
@@ -141,7 +148,7 @@ export const ProductsList: IProduct[] = [
   {
     id: uuid(),
     title: "Beauty & Personal Care Kit",
-    image: "../../public/Images/beauty.jpg",
+    image: new URL("../assets/Images/beauty.jpg", import.meta.url).href,
     description:
       "Complete beauty and personal care collection featuring premium skincare, makeup, and grooming essentials.",
     colors: ["#a31acb", "#ff0032", "#84d2c5", "#645cbb"],
@@ -149,7 +156,7 @@ export const ProductsList: IProduct[] = [
     category: {
       id: uuid(),
       name: "Beauty",
-      imageURL: "../../public/Images/beauty.jpg",
+      imageURL: new URL("../assets/Images/beauty.jpg", import.meta.url).href,
     },
     createdAt: new Date().toISOString(),
   },
@@ -157,7 +164,8 @@ export const ProductsList: IProduct[] = [
   {
     id: uuid(),
     title: "RC Control Sports Car",
-    image: "../../public/Images/Control Sports .jpg",
+    image: new URL("../assets/Images/Control Sports .jpg", import.meta.url)
+      .href,
     description:
       "The RC Control Sports Car 1:24 Scale is a high-performance remote-controlled car that offers realistic driving experience and detailed design.",
     colors: ["#a855f7", "#2563eb", "#84d2c5", "#000000"],
@@ -165,7 +173,8 @@ export const ProductsList: IProduct[] = [
     category: {
       id: uuid(),
       name: "Automotive",
-      imageURL: "../../public/Images/Control Sports .jpg",
+      imageURL: new URL("../assets/Images/Control Sports .jpg", import.meta.url)
+        .href,
     },
     createdAt: new Date().toISOString(),
   },
@@ -219,57 +228,59 @@ export const SelectCategoryOptions: ISelectBoxOption[] = [
   {
     id: uuid(),
     name: "Electronics",
-    imageURL: "../../public/Images/electronics.jpg",
+    imageURL: new URL("../assets/Images/electronics.jpg", import.meta.url).href,
   },
   {
     id: uuid(),
     name: "Clothing",
-    imageURL: "../../public/Images/t-shirt-light-pink.jpg",
+    imageURL: new URL(
+      "../assets/Images/t-shirt-light-pink.jpg",
+      import.meta.url
+    ).href,
   },
   {
     id: uuid(),
     name: "Shoes",
-    imageURL: "../../public/Images/Nike Shoes 7.PNG",
+    imageURL: new URL("../assets/Images/Nike Shoes 7.png", import.meta.url)
+      .href,
   },
   {
     id: uuid(),
     name: "Gaming",
-    imageURL: "../../public/Images/logitech_g.jpg",
+    imageURL: new URL("../assets/Images/logitech_g.jpg", import.meta.url).href,
   },
-  { id: uuid(), name: "Books", imageURL: "../../public/Images/books.jpg" },
+  {
+    id: uuid(),
+    name: "Books",
+    imageURL: new URL("../assets/Images/books.jpg", import.meta.url).href,
+  },
   {
     id: uuid(),
     name: "Home",
-    imageURL: "../../public/Images/home.jpg",
+    imageURL: new URL("../assets/Images/home.jpg", import.meta.url).href,
   },
-  { id: uuid(), name: "Toys", imageURL: "../../public/Images/toys.jpg" },
+  {
+    id: uuid(),
+    name: "Toys",
+    imageURL: new URL("../assets/Images/toys.jpg", import.meta.url).href,
+  },
   {
     id: uuid(),
     name: "Sports",
-    imageURL: "../../public/Images/sports.jpg",
+    imageURL: new URL("../assets/Images/sports.jpg", import.meta.url).href,
   },
   {
     id: uuid(),
     name: "Beauty",
-    imageURL: "../../public/Images/beauty.jpg",
+    imageURL: new URL("../assets/Images/beauty.jpg", import.meta.url).href,
   },
   {
     id: uuid(),
     name: "Automotive",
-    imageURL: "../../public/Images/Control Sports .jpg",
+    imageURL: new URL("../assets/Images/Control Sports .jpg", import.meta.url)
+      .href,
   },
 ];
-
-export type WorkLink = {
-  label: string;
-  href: string;
-};
-
-export type SocialLink = {
-  label: string;
-  href: string;
-  Icon: ComponentType<{ className?: string }>;
-};
 
 export const WORK_LINKS: WorkLink[] = [
   { label: "GitHub", href: "https://github.com/MahmoudAbdullah228" },
@@ -298,4 +309,18 @@ export const SOCIAL_LINKS: SocialLink[] = [
     href: "https://www.linkedin.com/in/eng-mahmoud-m-abdullah-a04792295/",
     Icon: IconBrandLinkedin,
   },
+];
+
+export const filterData: TFilter[] = [
+  "All",
+  "Electronics",
+  "Clothing",
+  "Shoes",
+  "Gaming",
+  "Books",
+  "Home",
+  "Toys",
+  "Sports",
+  "Beauty",
+  "Automotive",
 ];

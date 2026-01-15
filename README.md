@@ -1,20 +1,25 @@
 ## Products Builder
 
-An interactive React + TypeScript application scaffolded with Vite for browsing and previewing products with categories, colors, and rich UI components. The project demonstrates a modular component architecture, clean TypeScript interfaces, form validation helpers, and a responsive layout.
+An interactive React + TypeScript application scaffolded with Vite for browsing and previewing products with dynamic categories, colors, and rich UI components. The project demonstrates a modular component architecture, clean TypeScript interfaces, form validation helpers, and a responsive layout.
 
 ### Key Features
 
-- Product cards with image, price, and actions
-- Category selection and filtering UI
-- Color picker circles for quick color previews
-- Reusable UI primitives: Button, Input, Select, Modal, Error state
-- Landing page and footer sections
-- Type-safe data models and validation utilities
+- **Product Management**: Create, edit, and delete products with real-time updates.
+- **Dynamic Category Filtering**: Filter products by category without refreshing or losing state.
+- **Smart Form Validation**: Robust validation ensuring data integrity during product creation and editing.
+- **Interactive UI**:
+  - Image preview and color picker.
+  - "Choose a category..." default state for better UX.
+  - Responsive product grid and modal dialogs.
+- **Modern Asset Handling**: Optimized asset loading using Vite's URL import patterns.
 
 ### Tech Stack
 
 - React 18 + TypeScript
 - Vite (dev server and build)
+- TailwindCSS (Styling)
+- Headless UI (Accessible components)
+- Lucide React & Tabler Icons (Iconography)
 - ESLint (TypeScript config)
 
 ---
@@ -43,36 +48,27 @@ npm run dev
 
 ```
 Products Builder/
-├─ public/
-│  └─ Images/                  # Static assets (product/category images)
 ├─ src/
-│  ├─ App.tsx                  # App shell and routes/wiring
+│  ├─ App.tsx                  # App shell and state management
 │  ├─ index.css                # Global styles
-│  ├─ main.tsx                 # App bootstrap (ReactDOM)
+│  ├─ main.tsx                 # App bootstrap
+│  ├─ assets/                  # Static assets (Moved from public)
+│  │  └─ Images/               # Product and category images
 │  ├─ Components/
 │  │  ├─ Landing/              # Landing page UI
-│  │  │  └─ index.tsx
 │  │  ├─ ProductCard/          # Product card component
-│  │  │  └─ index.tsx
 │  │  ├─ Footer/
-│  │  │  └─ index.tsx
-│  │  ├─ UI/                   # Reusable UI primitives
-│  │  │  ├─ Button.tsx
-│  │  │  ├─ DottedBackground.tsx
-│  │  │  ├─ ErrorMessage.tsx
-│  │  │  ├─ Input.tsx
-│  │  │  ├─ Modal.tsx
-│  │  │  └─ SelectBox.tsx
-│  │  ├─ CircleColor.tsx       # Color picker circle
-│  │  └─ Image.tsx             # Image wrapper
+│  │  └─ UI/                   # Reusable UI primitives (Button, Input, SelectBox, Modal)
 │  ├─ Data/
-│  │  └─ index.ts              # Mock data (products, categories, etc.)
+│  │  └─ index.ts              # Mock data with inline asset URLs
 │  ├─ Interfaces/
-│  │  └─ index.ts              # TypeScript interfaces and types
+│  │  └─ index.ts              # TypeScript interfaces
+│  ├─ Types/
+│  │  └─ index.ts              # Gloabl types
 │  ├─ Utils/
-│  │  └─ functions.ts          # Utility/helper functions
+│  │  └─ functions.ts          # Utility functions
 │  └─ Validation/
-│     └─ index.ts              # Validation schemas/helpers
+│     └─ index.ts              # Form validation schemas
 ├─ index.html                   # HTML entry
 ├─ eslint.config.js             # Lint configuration
 ├─ tsconfig*.json               # TypeScript configs
@@ -92,9 +88,9 @@ Products Builder/
 
 ## Notes
 
-- Images live under `public/Images`; you can add your own assets there and reference them via `/Images/...` paths.
-- Components are written in TypeScript with explicit props where applicable to keep the UI type-safe and maintainable.
-- Feel free to customize UI primitives in `src/Components/UI/` to match your brand.
+- **Assets**: Images are now located in `src/assets/Images` and imported directly in code to ensure proper bundling.
+- **State Management**: The app uses derived state for filtering to ensure the main product list remains intact while switching filters.
+- **Type Safety**: All components and data structures are strictly typed with TypeScript interfaces.
 
 ---
 

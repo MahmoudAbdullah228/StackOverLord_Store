@@ -6,8 +6,9 @@ import Modal from "./Components/UI/Modal";
 import Button from "./Components/UI/Button";
 import Input from "./Components/UI/Input";
 import ErrorMessage from "./Components/UI/ErrorMessage";
-import { Colors, formInputsList, ProductsList } from "./Data";
+import { Colors, filterData, formInputsList, ProductsList } from "./Data";
 import type { IProduct, ISelectBoxOption } from "./Interfaces";
+import { type TFilter } from "./Types";
 import { formValidation } from "./Validation";
 import CircleColor from "./Components/CircleColor";
 import SelectBox from "./Components/UI/SelectBox";
@@ -16,7 +17,7 @@ import Footer from "./Components/Footer";
 
 function App() {
   //? VARIABLES :
-  const defaultProduct = {
+  const defaultProduct: IProduct = {
     id: "",
     title: "",
     description: "",
@@ -25,7 +26,7 @@ function App() {
     colors: [""],
     category: {
       id: "",
-      name: "",
+      name: "All",
       imageURL: "",
     },
     createdAt: "",
@@ -36,12 +37,6 @@ function App() {
     description: "",
     image: "",
     price: "",
-  };
-
-  const defaultCategory = {
-    id: "",
-    name: "",
-    imageURL: "",
   };
 
   //? STATES :
@@ -55,11 +50,12 @@ function App() {
   const [tempColors, setTempColors] = useState<string[]>([]);
   const [Products, setProducts] = useState<IProduct[]>(ProductsList);
   const [selectedCategory, setSelectedCategory] =
-    useState<ISelectBoxOption>(defaultCategory);
+    useState<ISelectBoxOption | null>(null);
   const [productToEditOrRemove, setProductToEditOrRemove] =
     useState<IProduct>(defaultProduct);
   const [productToEditOrRemoveIndex, setProductToEditOrRemoveIndex] =
     useState<number>(0);
+  const [filter, setFilter] = useState<TFilter>("All");
 
   //? Controls functions
   const closeModal = () => setIsOpen(false);
@@ -109,7 +105,11 @@ function App() {
 
     //* Check if any property has a value of "" && Check if all properties have value of ""
     const hasErrors = Object.values(errors).some((error) => error !== "");
-    if (hasErrors || !product.category.name) {
+    if (
+      hasErrors ||
+      !product.category.name ||
+      product.category.name === "All"
+    ) {
       setError(errors);
       setSubmitColor("red");
       return;
@@ -158,7 +158,11 @@ function App() {
 
     //* Check if any property has a value of "" && Check if all properties have value of ""
     const hasErrors = Object.values(errors).some((error) => error !== "");
-    if (hasErrors || !productToEditOrRemove.category.name) {
+    if (
+      hasErrors ||
+      !productToEditOrRemove.category.name ||
+      productToEditOrRemove.category.name === "All"
+    ) {
       setError(errors);
       setSubmitColor("red");
       return;
@@ -197,6 +201,7 @@ function App() {
     setTempColors([]);
     setSubmitColor("indigo");
     setIsSubmitted(false);
+    setSelectedCategory(null);
     closeModal();
   };
 
@@ -232,7 +237,8 @@ function App() {
     }
   };
 
-  const categorySelectHandler = (option: ISelectBoxOption) => {
+  const categorySelectHandler = (option: ISelectBoxOption | null) => {
+    if (!option) return;
     setSelectedCategory(option);
     setProduct({
       ...product,
@@ -240,7 +246,8 @@ function App() {
     });
   };
 
-  const editCategorySelectHandler = (option: ISelectBoxOption) => {
+  const editCategorySelectHandler = (option: ISelectBoxOption | null) => {
+    if (!option) return;
     setProductToEditOrRemove({
       ...productToEditOrRemove,
       category: option,
@@ -272,7 +279,13 @@ function App() {
   };
 
   //?  RENDERS :
-  const renderProductsList = Products.map((product, index) => (
+  const filteredProducts = Products.filter((product) => {
+    if (filter === "All") return true;
+    const match = product.category.name === filter;
+    return match;
+  });
+
+  const renderProductsList = filteredProducts.map((product, index) => (
     <Product
       key={product.id}
       product={product}
@@ -356,6 +369,12 @@ function App() {
       </span>
     ));
 
+  const renderFilter = filterData.map((item: TFilter) => (
+    <option key={item} value={item}>
+      {item}
+    </option>
+  ));
+
   return (
     <main className="mt-6">
       {/* Landing Section */}
@@ -364,18 +383,30 @@ function App() {
       {/* Add Product */}
       <div
         id="products"
-        className="container add flex items-center justify-between mb-4"
+        className="container add flex flex-wrap gap-2 items-center sm:justify-between justify-center mb-4"
       >
         <h3 className="text-xl md:text-4xl font-bold">
           Your <span className="text-indigo-700">Products</span>
         </h3>
-        <Button
-          className="bg-indigo-700 hover:bg-indigo-800 focus:ring-indigo-500"
-          width="w-fit"
-          onClick={openModal}
-        >
-          Add Product
-        </Button>
+        <div className="flex gap-5">
+          <select
+            name="filter"
+            id="filter"
+            value={filter}
+            onChange={(e) => setFilter(e.target.value as TFilter)}
+            className="appearance-none relative flex justify-center items-center py-2 px-3  rounded-4xl
+              text-white font-bold cursor-pointer focus:outline-none focus:ring-2 bg-indigo-700 hover:bg-indigo-800 focus:ring-indigo-500"
+          >
+            {renderFilter}
+          </select>
+          <Button
+            className="bg-indigo-700 hover:bg-indigo-800 focus:ring-indigo-500"
+            width="w-fit"
+            onClick={openModal}
+          >
+            Add Product
+          </Button>
+        </div>
       </div>
 
       {/* Products Section */}
@@ -395,7 +426,8 @@ function App() {
               selectedCategory={selectedCategory}
             />
 
-            {!product.category.name && isSubmitted ? (
+            {(!product.category.name || product.category.name === "All") &&
+            isSubmitted ? (
               <span className="block text-red-700 text-xs font-semibold">
                 You MUST choose a category
               </span>
@@ -444,7 +476,9 @@ function App() {
               selectedCategory={productToEditOrRemove.category}
             />
 
-            {!productToEditOrRemove.category.name && isSubmitted ? (
+            {(!productToEditOrRemove.category.name ||
+              productToEditOrRemove.category.name === "All") &&
+            isSubmitted ? (
               <span className="block text-red-700 text-xs font-semibold">
                 You MUST choose a category
               </span>

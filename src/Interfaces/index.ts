@@ -1,3 +1,5 @@
+import { type TFilter } from "../Types";
+
 export interface IProduct {
   id: string;
   title: string;
@@ -7,7 +9,7 @@ export interface IProduct {
   price: string;
   category: {
     id: string;
-    name: string;
+    name: TFilter;
     imageURL: string;
   };
   createdAt: string;
@@ -22,6 +24,6 @@ export interface IFormInput {
 
 export interface ISelectBoxOption {
   id: string;
-  name: string;
+  name: TFilter;
   imageURL: string;
 }
